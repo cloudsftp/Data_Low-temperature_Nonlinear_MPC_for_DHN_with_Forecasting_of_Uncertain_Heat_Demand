@@ -256,7 +256,7 @@ def plot_evaluation_distributions(
     strategies = [
         ("temperature\ncurve", distributions.curve),
         ("open-\nloop", distributions.open_loop_forecasted),
-        # ("open-loop\nw/ buffer", distributions.open_loop_forecasted_w_buffer),
+        ("open-loop\nw/ buffer", distributions.open_loop_forecasted_w_buffer),
         ("NMPC", distributions.mpc_no_buffer),
     ]
     metrics = [
