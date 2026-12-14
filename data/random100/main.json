@@ -1,0 +1,6 @@
+{
+  "topology": "topology.json",
+  "scenario": "scenario.json",
+  "io": "io.json",
+  "results": "results"
+}

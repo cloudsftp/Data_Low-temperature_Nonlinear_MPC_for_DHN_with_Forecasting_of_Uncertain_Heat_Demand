@@ -4,7 +4,7 @@ from scipy.optimize import LinearConstraint, Bounds
 MAX_CHANGE_IN_TEMPERATURE = 4.0
 
 MIN_TEMPERATURE = 70.0
-MAX_TEMPERATURE = 95.0
+MAX_TEMPERATURE = 120.0
 
 
 def _changes_in_temperature_matrix(n: int) -> np.ndarray:
@@ -45,8 +45,7 @@ def boundaries(
     lb = np.concatenate(
         (
             np.array([lower_first_bound]),
-            MIN_TEMPERATURE * np.ones(n - 2),
-            np.array([lower_first_bound]),
+            MIN_TEMPERATURE * np.ones(n - 1),
         )
     )
 
@@ -58,8 +57,7 @@ def boundaries(
     ub = np.concatenate(
         (
             np.array([upper_first_bound]),
-            MAX_TEMPERATURE * np.ones(n - 2),
-            np.array([upper_first_bound]),
+            MAX_TEMPERATURE * np.ones(n - 1),
         )
     )
 

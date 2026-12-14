@@ -3,11 +3,12 @@ name = "mpc"
 version = "0.1.0"
 description = "Economic MPC for DHN with Forecasting of Uncertain Heat Demand"
 readme = "README.md"
-requires-python = ">=3.13.0, <3.14"
+requires-python = ">=3.14"
 dependencies = [
     #"pydistrictheating-core==0.3.3",
     #"rimulation>=0.5.0",
     #"dh-types>=0.1.0",
+    #"water>=0.1.0",
     "pandas",
     "scipy>=1.16.1",
     "matplotlib>=3.10.6",
@@ -19,18 +20,44 @@ dependencies = [
     "lightgbm>=4.6.0",
     "scikit-learn>=1.7.2",
     "pyserde>=0.31.5",
+    "networkx>=3.7",
+    "numpy",
+    "scikit-learn",
+    "lightgbm>=4.0",
+    "momentfm==0.1.4",
+    "torch>=2.5",
 ]
 
 [dependency-groups]
 dev = [
     "mypy>=1.19.1",
+    "types-networkx",
 ]
 
 #[[tool.uv.index]]
-#url = "https://***:***@gitlab.cc-asp.fraunhofer.de/api/v4/projects/83517/packages/pypi/simple"
+#name = "mpc"
+#url = "https://***:***@gitlab.rhrk.uni-kl.de/api/v4/projects/12948/packages/pypi/simple"
 
+#[[tool.uv.index]]
+#name = "dis-fabi"
+#url = "https://***:***@gitlab.rhrk.uni-kl.de/api/v4/projects/12836/packages/pypi/simple"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+#water = { index = "dis-fabi" }
+torch = { index = "pytorch-cpu" }
 # For local development:
-#[tool.uv.sources]
+#water = { path = "../../Dissertation/latest/water/bindings", editable = true }
 #pydistrictheating-core = { path = "../EMO/districtheating/soft/python/core" }
 #rimulation = { path = "../../Dissertation/latest/rimulation/bindings", editable = true }
 #dh-types = { path = "../../Dissertation/latest/python/dh-types", editable = true }
+
+[tool.uv]
+override-dependencies = [
+    "numpy>=2",                              # momentfm verlangt numpy==1.25.2
+    "tokenizers; sys_platform == 'never'",   # von transformers 4.33 verlangt, nicht gebraucht
+]

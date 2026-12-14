@@ -4,7 +4,9 @@ from pathlib import Path
 from mpc.profiles.multi_consumer_forecast import (
     MultiDemandForecaster,
     ClusterConfig,
+    HistoricalDemandData,
 )
+from mpc.profiles.naive_multi_forecast import NaiveMultiDemandForecaster
 
 
 def shorten_demands(
@@ -81,14 +83,14 @@ class DemandProvider(DemandProviderI):
         )
 
     def get_predicted_future_demands(self) -> dict[str, list[float]]:
+        hour = self.hour - self.prediction_update_counter
+
         actual_demand_start = self.demand_forecaster.get_future_real_data(
-            self.hour - self.prediction_update_counter,
+            hour,
             1,
         )
 
-        predicted_demands = self.demand_forecaster.get_demands_for_hour(
-            self.hour - self.prediction_update_counter + 1,
-        )
+        predicted_demands = self.demand_forecaster.get_demands_for_hour(hour)
         predicted_demands = concatenate_demands(
             actual_demand_start,
             predicted_demands,
@@ -127,7 +129,7 @@ class HistoricalDemandProvider(DemandProviderI):
     Demand provider that always returns the actual demand from historical data
     """
 
-    demand_forecaster: MultiDemandForecaster
+    demand_forecaster: HistoricalDemandData
     hour: int
     window: int
 
@@ -140,7 +142,7 @@ class HistoricalDemandProvider(DemandProviderI):
     ) -> None:
         self.hour = base_hour
         self.window = window
-        self.demand_forecaster = MultiDemandForecaster(
+        self.demand_forecaster = HistoricalDemandData(
             data_directory,
             cluster_config,
         )
@@ -179,3 +181,104 @@ class HistoricalDemandProvider(DemandProviderI):
                 f"Feature length = {min_feature_length}\n"
                 f"Reduce base_hour or mpc_steps."
             )
+
+
+class TransformerDemandProvider(DemandProvider):
+    """
+    DemandProvider that uses the MOMENT-Transformer
+    (TransformerMultiDemandForecaster) instead of LightGBM as forecast
+    backend.
+
+    The forecast splicing logic is inherited unchanged from DemandProvider:
+    TransformerMultiDemandForecaster is row-aligned with
+    MultiDemandForecaster (get_demands_for_hour(i) returns the rows
+    i+1 ... i+H on both backends), so previous/actual/predicted demand
+    windows mean exactly the same rows on both backends.
+
+    Requires torch and momentfm from the optional 'transformer'
+    dependency group: uv sync --group transformer
+    """
+
+    seq_len: int
+
+    def __init__(
+        self,
+        data_directory: Path,
+        cluster_config: dict[str, ClusterConfig],
+        base_hour: int,
+        window: int,
+        prediction_update_hours: int,
+        **moment_kwargs,
+    ) -> None:
+        try:
+            # lazy import: pulls in torch/momentfm, which live in the
+            # optional 'transformer' dependency group
+            from mpc.profiles.transformer_multi_forecast import (
+                TransformerMultiDemandForecaster,
+            )
+        except ImportError as error:
+            raise RuntimeError(
+                "TransformerDemandProvider requires torch and momentfm from "
+                "the optional 'transformer' dependency group:\n"
+                "  uv sync --group transformer"
+            ) from error
+
+        self.hour = base_hour
+        self.window = window
+        forecaster = TransformerMultiDemandForecaster(
+            data_directory,
+            cluster_config,
+            **moment_kwargs,
+        )
+        self.demand_forecaster = forecaster
+        self.prediction_update_hours = prediction_update_hours
+
+        # history length required by the transformer (SEQ_LEN = 512)
+        self.seq_len = next(iter(forecaster.forecasters.values())).seq_len
+
+    def assert_enough_data_available(self, mpc_steps: int) -> None:
+        super().assert_enough_data_available(mpc_steps)
+
+        # The first forecast is get_demands_for_hour(hour + 1) and needs
+        # seq_len hours of history: rows hour + 2 - seq_len ... hour + 1.
+        # Later steps never anchor further back than that.
+        if self.hour + 2 < self.seq_len:
+            raise ValueError(
+                f"Not enough consumption history for the transformer!\n"
+                f"The first forecast at hour {self.hour + 1} requires "
+                f"{self.seq_len} hours of history.\n"
+                f"Increase base_hour to at least {self.seq_len - 2} "
+                f"(currently {self.hour})."
+            )
+
+
+class NaiveDemandProvider(DemandProvider):
+    """
+    DemandProvider that uses NaiveMultiDemandForecaster (seasonal-naive:
+    consumption of the same hour on the previous day) instead of LightGBM
+    as forecast backend.
+
+    The forecast splicing logic is inherited unchanged from DemandProvider:
+    NaiveMultiDemandForecaster is row-aligned with MultiDemandForecaster
+    (get_demands_for_hour(i) returns the rows i+1 ... i+H on both backends),
+    so previous/actual/predicted demand windows mean exactly the same rows
+    on both backends.
+
+    No models are loaded: ClusterConfig.models_file_name is ignored.
+    """
+
+    def __init__(
+        self,
+        data_directory: Path,
+        cluster_config: dict[str, ClusterConfig],
+        base_hour: int,
+        window: int,
+        prediction_update_hours: int,
+    ) -> None:
+        self.hour = base_hour
+        self.window = window
+        self.demand_forecaster = NaiveMultiDemandForecaster(
+            data_directory,
+            cluster_config,
+        )
+        self.prediction_update_hours = prediction_update_hours

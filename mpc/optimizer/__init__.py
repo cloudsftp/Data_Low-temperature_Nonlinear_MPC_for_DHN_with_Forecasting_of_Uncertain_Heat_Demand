@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable
 import time
 from dataclasses import dataclass
 
@@ -12,6 +12,7 @@ from scipy.optimize import (
     OptimizeResult,
 )
 
+from mpc.config import get_config
 from mpc.simulator import Simulator
 from mpc.time import HOURS, MINUTES
 from mpc.control import changes_in_temperature_constraint, boundaries
@@ -53,7 +54,7 @@ class Optimizer:
 
     _demands: dict[str, list[float]]
 
-    _report_intermediate_result: Optional[Callable[[OptimizerUpdate], None]]
+    _report_intermediate_result: Callable[[OptimizerUpdate], None] | None
     _current_objective_value: float
 
     _ftol: float
@@ -68,16 +69,16 @@ class Optimizer:
         initial_demands: dict[str, list[float]],
         simulation_duration_hours: int,
         min_temperature: float,
-        report_intermediate_result: Optional[Callable[[OptimizerUpdate], None]] = None,
-        hours_ignore_temp_constraints: float = 3.5,
-        hours_ensure_constraints: int = 0,
+        report_intermediate_result: Callable[[OptimizerUpdate], None] | None = None,
     ):
         self._objective_function = objective_function
 
         self._ftol = simulation_duration_hours * 10
 
         self._num_skip_temp_constraints = int(
-            hours_ignore_temp_constraints * HOURS / (15 * MINUTES)
+            get_config().network_config.ignore_constraints_hours
+            * HOURS
+            / (15 * MINUTES)
         )
         self._simulator = Simulator(
             network_directory,
@@ -85,7 +86,6 @@ class Optimizer:
             previous_demands,
             simulation_duration_hours * HOURS,
             self._num_skip_temp_constraints,
-            hours_ensure_constraints,
             min_temperature,
         )
         self._num_consumer_temperatures = self._simulator.num_consumers * (
@@ -136,7 +136,7 @@ class Optimizer:
         )
 
         initial_control = self._initial_control
-        previous_objective_value: Optional[float] = None
+        previous_objective_value: float | None = None
         small_objective_changes = 0
 
         def callback(

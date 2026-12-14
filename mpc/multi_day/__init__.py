@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import json
 from pathlib import Path
-from typing import Optional, Sequence
+from collections.abc import Sequence
 
 from loguru import logger
 import numpy as np
@@ -13,12 +12,12 @@ import pandas as pd
 
 from mpc import visualize
 from mpc.config import (
-    DEFAULT_NETWORK_DIRECTORY,
     FutureDataMode,
+    get_config,
     get_demand_provider,
 )
 from mpc.curve import Curve
-from mpc.water import MIN_TEMPERATURE, MIN_TEMPERATURE_W_BUFFER, temperature
+from mpc.water import MIN_TEMPERATURE, temperature
 from mpc.optimizer import Optimizer
 from mpc.optimizer.objective import J1, J2
 from mpc.mpc import MPC, MPCResult
@@ -29,15 +28,13 @@ from mpc.simulator.parsing import (
     evaluate_results,
 )
 
-CONSTANT_TEMPERATURE = 76.0
-INITIAL_TEMPERATURE = 76.0
-
 FULL_DAY_HORIZON_HOURS = 24
 FULL_DAY_HORIZON_HOURS_EXTENDED = 28
 MPC_HORIZON_HOURS = 8
 MPC_STEPS = 24
 
-C5_FEED_ENERGY_DENSITY_COLUMN = "C5.0.e"
+BUFFER_TEMPERATURE = 0.25
+
 
 HOURS = 60 * 60
 
@@ -132,7 +129,7 @@ def run_experiment(
         )
         previous_control_w_buffer = compute_previous_control(
             base_hour,
-            MIN_TEMPERATURE_W_BUFFER,
+            MIN_TEMPERATURE + BUFFER_TEMPERATURE,
         )
 
         control_open_loop_forecasted = run_open_loop(
@@ -145,7 +142,7 @@ def run_experiment(
             FutureDataMode.Forecasted,
             base_hour,
             previous_control_w_buffer,
-            MIN_TEMPERATURE_W_BUFFER,
+            MIN_TEMPERATURE + BUFFER_TEMPERATURE,
         )
 
         mpc_result = run_mpc(
@@ -193,7 +190,9 @@ def compute_previous_control(
     min_temperature: float,
 ) -> list[float]:
     horizon_hours = FULL_DAY_HORIZON_HOURS
-    previous_control = [CONSTANT_TEMPERATURE] * (horizon_hours + 1)
+    previous_control = [get_config().network_config.initial_temperature] * (
+        horizon_hours + 1
+    )
 
     control = simple_optimization(
         FutureDataMode.Actual,
@@ -202,7 +201,7 @@ def compute_previous_control(
         previous_control,
         min_temperature,
     )
-    return [CONSTANT_TEMPERATURE] * 12 + control[:13]
+    return [get_config().network_config.initial_temperature] * 12 + control[:13]
 
 
 def run_open_loop(
@@ -228,7 +227,7 @@ def simple_optimization(
     min_temperature: float,
 ) -> list[float]:
     num_controls = horizon_hours
-    initial_control = [INITIAL_TEMPERATURE] * num_controls
+    initial_control = [get_config().network_config.initial_temperature] * num_controls
 
     demand_provider = get_demand_provider(
         mode,
@@ -239,7 +238,7 @@ def simple_optimization(
     demands = demand_provider.get_predicted_future_demands()
 
     opt = Optimizer(
-        DEFAULT_NETWORK_DIRECTORY,
+        get_config().network_config.directory,
         J1(),
         previous_control,
         previous_demands,
@@ -270,11 +269,11 @@ def run_mpc(
     num_steps = MPC_STEPS
 
     mpc = MPC(
-        DEFAULT_NETWORK_DIRECTORY,
+        get_config().network_config.directory,
         J1(),
         demand_provider,
         previous_control,
-        INITIAL_TEMPERATURE,
+        get_config().network_config.initial_temperature,
         num_controls,
         horizon_hours,
         num_steps,
@@ -289,7 +288,7 @@ def simulate_control(
     min_temperature: float,
     control: list[float],
 ) -> tuple[Simulator, pd.DataFrame, ResultEvaluation]:
-    network_directory = DEFAULT_NETWORK_DIRECTORY
+    network_directory = get_config().network_config.directory
 
     horizon_hours = FULL_DAY_HORIZON_HOURS
     demand_provider = get_demand_provider(
@@ -306,7 +305,6 @@ def simulate_control(
         previous_control,
         previous_demands,
         horizon_hours * HOURS,
-        0,
         0,
         min_temperature,
     )
@@ -351,8 +349,14 @@ def evaluate_control(
 
     # compute violation metrics
 
+    furthest_consumer_feed_energy_density_column = (
+        f"{get_config().network_config.furthest_consumer}.0.e"
+    )
+
     time_hours = results_df.index.to_numpy(dtype=float) / HOURS
-    feed_temperature_C5 = temperature(results_df[C5_FEED_ENERGY_DENSITY_COLUMN])
+    feed_temperature_C5 = temperature(
+        results_df[furthest_consumer_feed_energy_density_column]
+    )
     violation = (MIN_TEMPERATURE - feed_temperature_C5).map(lambda v: max(0, v))
 
     area = np.trapezoid(violation, x=time_hours)
@@ -392,7 +396,7 @@ def evaluate_day_optimization_results(
     evaluation_open_loop_forecasted_w_buffer = evaluate_control(
         base_hour,
         previous_control_w_buffer,
-        MIN_TEMPERATURE_W_BUFFER,
+        MIN_TEMPERATURE + BUFFER_TEMPERATURE,
         day_optimization_results.control_open_loop_forecasted_w_buffer,
     )
     evaluation_mpc_no_buffer = evaluate_control(
@@ -480,7 +484,7 @@ class MultiDayDistributions:
 
 def evaluate_optimization_results(
     data_directory: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> None:
     files = sorted(data_directory.glob("day-optimization-results-*.json"))
 
@@ -508,7 +512,7 @@ STRATEGIES = (
 
 def compute_evaluation_distributions(
     data_directory: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> MultiDayDistributions:
     files = sorted(data_directory.glob("day-evaluations-*.json"))
 
@@ -617,7 +621,7 @@ def compute_evaluation_distributions(
 def plot_evaluation_distributions(
     data_directory: Path,
     output_file: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> None:
     distributions = compute_evaluation_distributions(data_directory, num_days)
     visualize.plot_evaluation_distributions(distributions, output_file)
@@ -626,7 +630,7 @@ def plot_evaluation_distributions(
 def simulate_and_plot_results(
     data_directory: Path,
     output_directory: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> None:
     files = sorted(data_directory.glob("day-optimization-results-*.json"))
 
@@ -654,7 +658,7 @@ def simulate_and_plot_results(
         _, open_loop_w_buffer_result_df, _ = simulate_control(
             day_optimization_results.base_hour,
             day_optimization_results.previous_control_w_buffer,
-            MIN_TEMPERATURE_W_BUFFER,
+            MIN_TEMPERATURE + BUFFER_TEMPERATURE,
             day_optimization_results.control_open_loop_forecasted_w_buffer,
         )
         visualize.plot_simulation_result(
@@ -680,7 +684,7 @@ def simulate_and_plot_results(
 
 def compute_mpc_compute_time_statistics(
     data_directory: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> None:
     files = sorted(data_directory.glob("day-optimization-results-*.json"))
 
@@ -728,7 +732,7 @@ def compute_mpc_compute_time_statistics(
 
 def compute_overall_energy(
     data_directory: Path,
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ) -> None:
     files = sorted(data_directory.glob("day-evaluations-*.json"))
 

@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 import shutil
 from collections import OrderedDict
 
@@ -52,6 +52,11 @@ class Simulator:
     _min_temperature: float
     _lowest_temperature_consumer: str = "C5"
 
+    _control: list[float]
+    _demands: dict[str, list[float]]
+    _start: float
+    _duration: float
+
     def __init__(
         self,
         network_directory: Path,
@@ -59,12 +64,11 @@ class Simulator:
         previous_demands: dict[str, list[float]],
         simulation_duration: int,
         num_skip_temp_constraints: int,
-        hours_ensure_constraints: int,
         min_temperature: float,
     ) -> None:
         self._num_skip_temp_constraints = num_skip_temp_constraints
         self._min_temperature = min_temperature
-        self.simulation_duration = simulation_duration + hours_ensure_constraints
+        self.simulation_duration = simulation_duration
 
         network_directory = network_directory.absolute()
         logger.trace(f"network directory: {network_directory}")
@@ -75,8 +79,8 @@ class Simulator:
         )
         assert self._configuration_file_path.exists()
 
-        self._net = object()  # dh.HeatNet("net")
-        logger.trace(f"loading configuration: {str(self._configuration_file_path)}")
+        self._net = dh.HeatNet("net")
+        logger.trace(f"loading configuration: {self._configuration_file_path}")
         self._net._load(str(self._configuration_file_path))
 
         self._simulation_results_path = network_directory.joinpath("results")
@@ -132,9 +136,12 @@ class Simulator:
         if not duration:
             duration = self.simulation_duration
 
+        self._duration = duration
         self._set_simulation_time(self._iteration * HOURS, duration)
 
     def _set_simulation_time(self, start: float, duration: float):
+        self._start = start
+        self._duration = duration
         self._net.setTimes(
             start,
             DEFAULT_TIME_STEP,
@@ -147,6 +154,15 @@ class Simulator:
         logger.trace(
             f"attempting simulation with initial states file '{self._initial_states_file_path()}'"
         )
+        # WORKAROUND: reset network
+        self._net = dh.HeatNet("net")
+        self._net._load(str(self._configuration_file_path))
+        self._net._initParameters()
+        self.set_demands(self._demands)
+        self.set_controls(self._control)
+        self._set_simulation_time(self._start, self._duration)
+        self._set_ramp(self._ramp)
+        # END WORKAROUND
         self._net._simulate(initStateFilename=str(self._initial_states_file_path()))
 
     def _initial_states_file_path(self) -> Path:
@@ -159,19 +175,24 @@ class Simulator:
         self._net.saveStates(str(self._initial_states_file_path()))
 
     def _set_ramp(self, duration: float):
+        self._ramp = duration
         self._net.setRamp(duration)
 
     def set_controls(self, parameters: list[float], skip_fixed: bool = False):
         control = parameters
+        self._control = control
         if not skip_fixed:
             control = self.fixed_control + control
         control = extend_signal(control, SIGNAL_LENGTH)
         control = rotate_signal(control, self._iteration)
+        logger.debug(f"control: {control} (len={len(control)})")
         self._net._updateParameters(control)
 
     def set_demands(self, demands: dict[str, list[float]]):
+        self._demands = {}
         for name in demands:
             demand = demands[name]
+            self._demands[name] = demand
             demand = extend_signal(demand, SIGNAL_LENGTH)
             demand = rotate_signal(demand, self._iteration)
             self._net.update_signal_values(f"{name}_demand", demand)
