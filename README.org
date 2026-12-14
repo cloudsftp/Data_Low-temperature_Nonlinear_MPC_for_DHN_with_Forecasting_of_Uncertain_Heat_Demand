@@ -19,13 +19,13 @@ By implementing the =Simulator= class in =mpc/simulator/__init__.py= for your ow
 The data for consumer heat demand forecasting is in =data/Profiles=.
 
 - =consumer_cluster_data= aggregated consumer cluster data
-- =models= LightGBM forecasting models
+- =models= LightGBM and Transformer forecasting models
 
 * Network Data
 
-The data for network simulation is in =data/aroma_mpc=.
+The data for network simulation is in =data/aroma_mpc= and =data/random100=.
 
-- =system.json= the topology of the Aroma network
+- =system.json= the topology of the network
 - =scenario.json= simulation settings and placeholder signals (overwritten at runtime)
 
 * Simulation Results
@@ -34,7 +34,7 @@ The result data is in =data/results=.
 
 ** Comparison of Different Prediction Horizons
 
-The optimization results are in =data/results/actual-no-buffer-12-steps-slsqp-ftol+10=.
+The optimization results are in =data/results/forecast-no-buffer-12-steps-slsqp-ftol+10=.
 They were generated with the script =data/results/run-batch-mpc-optimizations.sh=.
 They were then evaluated with the command
 
@@ -51,18 +51,17 @@ They were generated and evaluated with the command
 uv run work.py
 #+end_src
 
-The control signals in the =work.py= file were generated with the commands
+with different network configurations set in =main.py= with =set_config=.
+Configurations are located in =mpc/config/=, for example =mpc/config/aroma.py=.
+The control signals in the config file were generated with the commands
 
 #+begin_src shell
-uv run main.py run-open-loop --horizon-hours 28 --mode actual
-uv run main.py run-open-loop --horizon-hours 28
+uv run main.py run-open-loop --horizon-hours 29 --mode actual
+uv run main.py run-open-loop --horizon-hours 29
 uv run main.py run-mpc
-uv run main.py run-mpc --horizon-hours 28
+uv run main.py run-mpc --horizon-hours 29
 uv run main.py run-mpc --predicion-update-hours 24
-uv run main.py run-curve
 #+end_src
-
-The resulting controls were then copied into the =work.py= script.
 
 ** Multiple Day Experiments
 
