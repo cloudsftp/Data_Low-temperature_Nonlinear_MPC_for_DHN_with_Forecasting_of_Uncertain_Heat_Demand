@@ -1,0 +1,3342 @@
+{
+  "settings": {
+    "feed_temperature [C]": 80.0,
+    "return_temperature [C]": 60.0,
+    "ground_temperature [C]": 10.0,
+    "t_start [d]": 0.0,
+    "t_end [d]": 2.0,
+    "dt [min]": 2.0,
+    "num_iter": 50,
+    "tol": 1e-6,
+    "ramp [h]": 2.0
+  },
+  "consumers": {
+    "C00": {
+      "input": "C01_input",
+      "annual_consumption": 43.685047172519596,
+      "return_temperature": 60.0
+    },
+    "C01": {
+      "input": "C13_input",
+      "annual_consumption": 48.07328141952897,
+      "return_temperature": 60.0
+    },
+    "C02": {
+      "input": "C01_input",
+      "annual_consumption": 44.831857399929376,
+      "return_temperature": 60.0
+    },
+    "C03": {
+      "input": "C05_input",
+      "annual_consumption": 42.147088546565,
+      "return_temperature": 60.0
+    },
+    "C04": {
+      "input": "C05_input",
+      "annual_consumption": 48.14628981705556,
+      "return_temperature": 60.0
+    },
+    "C05": {
+      "input": "C13_input",
+      "annual_consumption": 30.912164968734523,
+      "return_temperature": 60.0
+    },
+    "C06": {
+      "input": "C05_input",
+      "annual_consumption": 37.993698535914724,
+      "return_temperature": 60.0
+    },
+    "C07": {
+      "input": "C13_input",
+      "annual_consumption": 48.10551006871172,
+      "return_temperature": 60.0
+    },
+    "C08": {
+      "input": "C13_input",
+      "annual_consumption": 49.315163739764,
+      "return_temperature": 60.0
+    },
+    "C09": {
+      "input": "C05_input",
+      "annual_consumption": 35.71756512857667,
+      "return_temperature": 60.0
+    },
+    "C10": {
+      "input": "C01_input",
+      "annual_consumption": 40.73442591661588,
+      "return_temperature": 60.0
+    },
+    "C11": {
+      "input": "C01_input",
+      "annual_consumption": 35.19148505002721,
+      "return_temperature": 60.0
+    },
+    "C12": {
+      "input": "C01_input",
+      "annual_consumption": 33.07967607703095,
+      "return_temperature": 60.0
+    },
+    "C13": {
+      "input": "C13_input",
+      "annual_consumption": 44.796983914494184,
+      "return_temperature": 60.0
+    },
+    "C14": {
+      "input": "C04_input",
+      "annual_consumption": 31.016669939115488,
+      "return_temperature": 60.0
+    },
+    "C15": {
+      "input": "C05_input",
+      "annual_consumption": 34.09918302097704,
+      "return_temperature": 60.0
+    },
+    "C16": {
+      "input": "C07_input",
+      "annual_consumption": 36.62124782134808,
+      "return_temperature": 60.0
+    },
+    "C17": {
+      "input": "C09_input",
+      "annual_consumption": 42.51279678528566,
+      "return_temperature": 60.0
+    },
+    "C18": {
+      "input": "C04_input",
+      "annual_consumption": 39.1078283853691,
+      "return_temperature": 60.0
+    },
+    "C19": {
+      "input": "C09_input",
+      "annual_consumption": 38.122431553820135,
+      "return_temperature": 60.0
+    },
+    "C20": {
+      "input": "C08_input",
+      "annual_consumption": 39.56051180575885,
+      "return_temperature": 60.0
+    },
+    "C21": {
+      "input": "C08_input",
+      "annual_consumption": 39.19593197067249,
+      "return_temperature": 60.0
+    },
+    "C22": {
+      "input": "C07_input",
+      "annual_consumption": 40.66095561710625,
+      "return_temperature": 60.0
+    },
+    "C23": {
+      "input": "C04_input",
+      "annual_consumption": 49.00346470065955,
+      "return_temperature": 60.0
+    },
+    "C24": {
+      "input": "C08_input",
+      "annual_consumption": 46.45477278224364,
+      "return_temperature": 60.0
+    },
+    "C25": {
+      "input": "C09_input",
+      "annual_consumption": 45.22682682419535,
+      "return_temperature": 60.0
+    },
+    "C26": {
+      "input": "C07_input",
+      "annual_consumption": 32.77138832310553,
+      "return_temperature": 60.0
+    },
+    "C27": {
+      "input": "C04_input",
+      "annual_consumption": 32.89842743071735,
+      "return_temperature": 60.0
+    },
+    "C28": {
+      "input": "C07_input",
+      "annual_consumption": 37.50462712291919,
+      "return_temperature": 60.0
+    },
+    "C29": {
+      "input": "C08_input",
+      "annual_consumption": 34.42601472449945,
+      "return_temperature": 60.0
+    },
+    "C30": {
+      "input": "C04_input",
+      "annual_consumption": 31.16553367516364,
+      "return_temperature": 60.0
+    },
+    "C31": {
+      "input": "C10_input",
+      "annual_consumption": 47.18291812807722,
+      "return_temperature": 60.0
+    },
+    "C32": {
+      "input": "C07_input",
+      "annual_consumption": 39.05080432348173,
+      "return_temperature": 60.0
+    },
+    "C33": {
+      "input": "C03_input",
+      "annual_consumption": 44.12939321407191,
+      "return_temperature": 60.0
+    },
+    "C34": {
+      "input": "C08_input",
+      "annual_consumption": 35.89822432050855,
+      "return_temperature": 60.0
+    },
+    "C35": {
+      "input": "C10_input",
+      "annual_consumption": 30.557133072797082,
+      "return_temperature": 60.0
+    },
+    "C36": {
+      "input": "C12_input",
+      "annual_consumption": 35.36199406047224,
+      "return_temperature": 60.0
+    },
+    "C37": {
+      "input": "C09_input",
+      "annual_consumption": 40.416139334723866,
+      "return_temperature": 60.0
+    },
+    "C38": {
+      "input": "C09_input",
+      "annual_consumption": 34.39005502702892,
+      "return_temperature": 60.0
+    },
+    "C39": {
+      "input": "C10_input",
+      "annual_consumption": 48.152210618348924,
+      "return_temperature": 60.0
+    },
+    "C40": {
+      "input": "C11_input",
+      "annual_consumption": 35.24232672282165,
+      "return_temperature": 60.0
+    },
+    "C41": {
+      "input": "C10_input",
+      "annual_consumption": 40.37899158099233,
+      "return_temperature": 60.0
+    },
+    "C42": {
+      "input": "C11_input",
+      "annual_consumption": 38.46433785021749,
+      "return_temperature": 60.0
+    },
+    "C43": {
+      "input": "C03_input",
+      "annual_consumption": 37.14280115345028,
+      "return_temperature": 60.0
+    },
+    "C44": {
+      "input": "C10_input",
+      "annual_consumption": 37.29593796290254,
+      "return_temperature": 60.0
+    },
+    "C45": {
+      "input": "C15_input",
+      "annual_consumption": 39.994190441294464,
+      "return_temperature": 60.0
+    },
+    "C46": {
+      "input": "C11_input",
+      "annual_consumption": 40.34529765040807,
+      "return_temperature": 60.0
+    },
+    "C47": {
+      "input": "C14_input",
+      "annual_consumption": 30.270099642374703,
+      "return_temperature": 60.0
+    },
+    "C48": {
+      "input": "C11_input",
+      "annual_consumption": 36.42837428973981,
+      "return_temperature": 60.0
+    },
+    "C49": {
+      "input": "C15_input",
+      "annual_consumption": 43.21776540099428,
+      "return_temperature": 60.0
+    },
+    "C50": {
+      "input": "C12_input",
+      "annual_consumption": 32.412280788151364,
+      "return_temperature": 60.0
+    },
+    "C51": {
+      "input": "C15_input",
+      "annual_consumption": 45.34169651054643,
+      "return_temperature": 60.0
+    },
+    "C52": {
+      "input": "C15_input",
+      "annual_consumption": 33.69174335868029,
+      "return_temperature": 60.0
+    },
+    "C53": {
+      "input": "C06_input",
+      "annual_consumption": 31.028109655542444,
+      "return_temperature": 60.0
+    },
+    "C54": {
+      "input": "C11_input",
+      "annual_consumption": 44.07581985158028,
+      "return_temperature": 60.0
+    },
+    "C55": {
+      "input": "C12_input",
+      "annual_consumption": 36.77700586322134,
+      "return_temperature": 60.0
+    },
+    "C56": {
+      "input": "C12_input",
+      "annual_consumption": 31.353367976048553,
+      "return_temperature": 60.0
+    },
+    "C57": {
+      "input": "C02_input",
+      "annual_consumption": 44.044558131101326,
+      "return_temperature": 60.0
+    },
+    "C58": {
+      "input": "C06_input",
+      "annual_consumption": 45.2106424315912,
+      "return_temperature": 60.0
+    },
+    "C59": {
+      "input": "C14_input",
+      "annual_consumption": 41.448445636664424,
+      "return_temperature": 60.0
+    },
+    "C60": {
+      "input": "C03_input",
+      "annual_consumption": 45.67935953363133,
+      "return_temperature": 60.0
+    },
+    "C61": {
+      "input": "C14_input",
+      "annual_consumption": 43.52269400870835,
+      "return_temperature": 60.0
+    },
+    "C62": {
+      "input": "C12_input",
+      "annual_consumption": 38.618827860676646,
+      "return_temperature": 60.0
+    },
+    "C63": {
+      "input": "C02_input",
+      "annual_consumption": 48.05692064530153,
+      "return_temperature": 60.0
+    },
+    "C64": {
+      "input": "C14_input",
+      "annual_consumption": 34.036784714797975,
+      "return_temperature": 60.0
+    },
+    "C65": {
+      "input": "C06_input",
+      "annual_consumption": 41.28848220070361,
+      "return_temperature": 60.0
+    },
+    "C66": {
+      "input": "C14_input",
+      "annual_consumption": 35.51423158884341,
+      "return_temperature": 60.0
+    },
+    "C67": {
+      "input": "C06_input",
+      "annual_consumption": 42.28173431311411,
+      "return_temperature": 60.0
+    },
+    "C68": {
+      "input": "C03_input",
+      "annual_consumption": 48.215171404651024,
+      "return_temperature": 60.0
+    },
+    "C69": {
+      "input": "C02_input",
+      "annual_consumption": 39.18077292693829,
+      "return_temperature": 60.0
+    },
+    "C70": {
+      "input": "C03_input",
+      "annual_consumption": 35.493821916020025,
+      "return_temperature": 60.0
+    },
+    "C71": {
+      "input": "C06_input",
+      "annual_consumption": 38.837714931587435,
+      "return_temperature": 60.0
+    },
+    "C72": {
+      "input": "C02_input",
+      "annual_consumption": 31.49824678224247,
+      "return_temperature": 60.0
+    },
+    "C73": {
+      "input": "C02_input",
+      "annual_consumption": 44.733536287561805,
+      "return_temperature": 60.0
+    }
+  },
+  "sources": {
+    "S0": {
+      "input": "S0_input",
+      "type": "bpT"
+    }
+  },
+  "pipes": {
+    "FP_000": {
+      "input": "default_pipe_input"
+    },
+    "FP_001": {
+      "input": "default_pipe_input"
+    },
+    "FP_002": {
+      "input": "default_pipe_input"
+    },
+    "FP_003": {
+      "input": "default_pipe_input"
+    },
+    "FP_004": {
+      "input": "default_pipe_input"
+    },
+    "FP_005": {
+      "input": "default_pipe_input"
+    },
+    "FP_006": {
+      "input": "default_pipe_input"
+    },
+    "FP_007": {
+      "input": "default_pipe_input"
+    },
+    "FP_008": {
+      "input": "default_pipe_input"
+    },
+    "FP_009": {
+      "input": "default_pipe_input"
+    },
+    "FP_010": {
+      "input": "default_pipe_input"
+    },
+    "FP_011": {
+      "input": "default_pipe_input"
+    },
+    "FP_012": {
+      "input": "default_pipe_input"
+    },
+    "FP_013": {
+      "input": "default_pipe_input"
+    },
+    "FP_014": {
+      "input": "default_pipe_input"
+    },
+    "FP_015": {
+      "input": "default_pipe_input"
+    },
+    "FP_016": {
+      "input": "default_pipe_input"
+    },
+    "FP_017": {
+      "input": "default_pipe_input"
+    },
+    "FP_018": {
+      "input": "default_pipe_input"
+    },
+    "FP_019": {
+      "input": "default_pipe_input"
+    },
+    "FP_020": {
+      "input": "default_pipe_input"
+    },
+    "FP_021": {
+      "input": "default_pipe_input"
+    },
+    "FP_022": {
+      "input": "default_pipe_input"
+    },
+    "FP_023": {
+      "input": "default_pipe_input"
+    },
+    "FP_024": {
+      "input": "default_pipe_input"
+    },
+    "FP_025": {
+      "input": "default_pipe_input"
+    },
+    "FP_026": {
+      "input": "default_pipe_input"
+    },
+    "FP_027": {
+      "input": "default_pipe_input"
+    },
+    "FP_028": {
+      "input": "default_pipe_input"
+    },
+    "FP_029": {
+      "input": "default_pipe_input"
+    },
+    "FP_030": {
+      "input": "default_pipe_input"
+    },
+    "FP_031": {
+      "input": "default_pipe_input"
+    },
+    "FP_032": {
+      "input": "default_pipe_input"
+    },
+    "FP_033": {
+      "input": "default_pipe_input"
+    },
+    "FP_034": {
+      "input": "default_pipe_input"
+    },
+    "FP_035": {
+      "input": "default_pipe_input"
+    },
+    "FP_036": {
+      "input": "default_pipe_input"
+    },
+    "FP_037": {
+      "input": "default_pipe_input"
+    },
+    "FP_038": {
+      "input": "default_pipe_input"
+    },
+    "FP_039": {
+      "input": "default_pipe_input"
+    },
+    "FP_040": {
+      "input": "default_pipe_input"
+    },
+    "FP_041": {
+      "input": "default_pipe_input"
+    },
+    "FP_042": {
+      "input": "default_pipe_input"
+    },
+    "FP_043": {
+      "input": "default_pipe_input"
+    },
+    "FP_044": {
+      "input": "default_pipe_input"
+    },
+    "FP_045": {
+      "input": "default_pipe_input"
+    },
+    "FP_046": {
+      "input": "default_pipe_input"
+    },
+    "FP_047": {
+      "input": "default_pipe_input"
+    },
+    "FP_048": {
+      "input": "default_pipe_input"
+    },
+    "FP_049": {
+      "input": "default_pipe_input"
+    },
+    "FP_050": {
+      "input": "default_pipe_input"
+    },
+    "FP_051": {
+      "input": "default_pipe_input"
+    },
+    "FP_052": {
+      "input": "default_pipe_input"
+    },
+    "FP_053": {
+      "input": "default_pipe_input"
+    },
+    "FP_054": {
+      "input": "default_pipe_input"
+    },
+    "FP_055": {
+      "input": "default_pipe_input"
+    },
+    "FP_056": {
+      "input": "default_pipe_input"
+    },
+    "FP_057": {
+      "input": "default_pipe_input"
+    },
+    "FP_058": {
+      "input": "default_pipe_input"
+    },
+    "FP_059": {
+      "input": "default_pipe_input"
+    },
+    "FP_060": {
+      "input": "default_pipe_input"
+    },
+    "FP_061": {
+      "input": "default_pipe_input"
+    },
+    "FP_062": {
+      "input": "default_pipe_input"
+    },
+    "FP_063": {
+      "input": "default_pipe_input"
+    },
+    "FP_064": {
+      "input": "default_pipe_input"
+    },
+    "FP_065": {
+      "input": "default_pipe_input"
+    },
+    "FP_066": {
+      "input": "default_pipe_input"
+    },
+    "FP_067": {
+      "input": "default_pipe_input"
+    },
+    "FP_068": {
+      "input": "default_pipe_input"
+    },
+    "FP_069": {
+      "input": "default_pipe_input"
+    },
+    "FP_070": {
+      "input": "default_pipe_input"
+    },
+    "FP_071": {
+      "input": "default_pipe_input"
+    },
+    "FP_072": {
+      "input": "default_pipe_input"
+    },
+    "FP_073": {
+      "input": "default_pipe_input"
+    },
+    "FP_074": {
+      "input": "default_pipe_input"
+    },
+    "FP_075": {
+      "input": "default_pipe_input"
+    },
+    "FP_076": {
+      "input": "default_pipe_input"
+    },
+    "FP_077": {
+      "input": "default_pipe_input"
+    },
+    "FP_078": {
+      "input": "default_pipe_input"
+    },
+    "FP_079": {
+      "input": "default_pipe_input"
+    },
+    "FP_080": {
+      "input": "default_pipe_input"
+    },
+    "FP_081": {
+      "input": "default_pipe_input"
+    },
+    "FP_082": {
+      "input": "default_pipe_input"
+    },
+    "FP_083": {
+      "input": "default_pipe_input"
+    },
+    "FP_084": {
+      "input": "default_pipe_input"
+    },
+    "FP_085": {
+      "input": "default_pipe_input"
+    },
+    "FP_086": {
+      "input": "default_pipe_input"
+    },
+    "FP_087": {
+      "input": "default_pipe_input"
+    },
+    "FP_088": {
+      "input": "default_pipe_input"
+    },
+    "FP_089": {
+      "input": "default_pipe_input"
+    },
+    "FP_090": {
+      "input": "default_pipe_input"
+    },
+    "FP_091": {
+      "input": "default_pipe_input"
+    },
+    "FP_092": {
+      "input": "default_pipe_input"
+    },
+    "FP_093": {
+      "input": "default_pipe_input"
+    },
+    "FP_094": {
+      "input": "default_pipe_input"
+    },
+    "FP_095": {
+      "input": "default_pipe_input"
+    },
+    "FP_096": {
+      "input": "default_pipe_input"
+    },
+    "FP_097": {
+      "input": "default_pipe_input"
+    },
+    "FP_098": {
+      "input": "default_pipe_input"
+    },
+    "FP_099": {
+      "input": "default_pipe_input"
+    },
+    "FP_100": {
+      "input": "default_pipe_input"
+    },
+    "FP_101": {
+      "input": "default_pipe_input"
+    },
+    "FP_102": {
+      "input": "default_pipe_input"
+    },
+    "RP_000": {
+      "input": "default_pipe_input"
+    },
+    "RP_001": {
+      "input": "default_pipe_input"
+    },
+    "RP_002": {
+      "input": "default_pipe_input"
+    },
+    "RP_003": {
+      "input": "default_pipe_input"
+    },
+    "RP_004": {
+      "input": "default_pipe_input"
+    },
+    "RP_005": {
+      "input": "default_pipe_input"
+    },
+    "RP_006": {
+      "input": "default_pipe_input"
+    },
+    "RP_007": {
+      "input": "default_pipe_input"
+    },
+    "RP_008": {
+      "input": "default_pipe_input"
+    },
+    "RP_009": {
+      "input": "default_pipe_input"
+    },
+    "RP_010": {
+      "input": "default_pipe_input"
+    },
+    "RP_011": {
+      "input": "default_pipe_input"
+    },
+    "RP_012": {
+      "input": "default_pipe_input"
+    },
+    "RP_013": {
+      "input": "default_pipe_input"
+    },
+    "RP_014": {
+      "input": "default_pipe_input"
+    },
+    "RP_015": {
+      "input": "default_pipe_input"
+    },
+    "RP_016": {
+      "input": "default_pipe_input"
+    },
+    "RP_017": {
+      "input": "default_pipe_input"
+    },
+    "RP_018": {
+      "input": "default_pipe_input"
+    },
+    "RP_019": {
+      "input": "default_pipe_input"
+    },
+    "RP_020": {
+      "input": "default_pipe_input"
+    },
+    "RP_021": {
+      "input": "default_pipe_input"
+    },
+    "RP_022": {
+      "input": "default_pipe_input"
+    },
+    "RP_023": {
+      "input": "default_pipe_input"
+    },
+    "RP_024": {
+      "input": "default_pipe_input"
+    },
+    "RP_025": {
+      "input": "default_pipe_input"
+    },
+    "RP_026": {
+      "input": "default_pipe_input"
+    },
+    "RP_027": {
+      "input": "default_pipe_input"
+    },
+    "RP_028": {
+      "input": "default_pipe_input"
+    },
+    "RP_029": {
+      "input": "default_pipe_input"
+    },
+    "RP_030": {
+      "input": "default_pipe_input"
+    },
+    "RP_031": {
+      "input": "default_pipe_input"
+    },
+    "RP_032": {
+      "input": "default_pipe_input"
+    },
+    "RP_033": {
+      "input": "default_pipe_input"
+    },
+    "RP_034": {
+      "input": "default_pipe_input"
+    },
+    "RP_035": {
+      "input": "default_pipe_input"
+    },
+    "RP_036": {
+      "input": "default_pipe_input"
+    },
+    "RP_037": {
+      "input": "default_pipe_input"
+    },
+    "RP_038": {
+      "input": "default_pipe_input"
+    },
+    "RP_039": {
+      "input": "default_pipe_input"
+    },
+    "RP_040": {
+      "input": "default_pipe_input"
+    },
+    "RP_041": {
+      "input": "default_pipe_input"
+    },
+    "RP_042": {
+      "input": "default_pipe_input"
+    },
+    "RP_043": {
+      "input": "default_pipe_input"
+    },
+    "RP_044": {
+      "input": "default_pipe_input"
+    },
+    "RP_045": {
+      "input": "default_pipe_input"
+    },
+    "RP_046": {
+      "input": "default_pipe_input"
+    },
+    "RP_047": {
+      "input": "default_pipe_input"
+    },
+    "RP_048": {
+      "input": "default_pipe_input"
+    },
+    "RP_049": {
+      "input": "default_pipe_input"
+    },
+    "RP_050": {
+      "input": "default_pipe_input"
+    },
+    "RP_051": {
+      "input": "default_pipe_input"
+    },
+    "RP_052": {
+      "input": "default_pipe_input"
+    },
+    "RP_053": {
+      "input": "default_pipe_input"
+    },
+    "RP_054": {
+      "input": "default_pipe_input"
+    },
+    "RP_055": {
+      "input": "default_pipe_input"
+    },
+    "RP_056": {
+      "input": "default_pipe_input"
+    },
+    "RP_057": {
+      "input": "default_pipe_input"
+    },
+    "RP_058": {
+      "input": "default_pipe_input"
+    },
+    "RP_059": {
+      "input": "default_pipe_input"
+    },
+    "RP_060": {
+      "input": "default_pipe_input"
+    },
+    "RP_061": {
+      "input": "default_pipe_input"
+    },
+    "RP_062": {
+      "input": "default_pipe_input"
+    },
+    "RP_063": {
+      "input": "default_pipe_input"
+    },
+    "RP_064": {
+      "input": "default_pipe_input"
+    },
+    "RP_065": {
+      "input": "default_pipe_input"
+    },
+    "RP_066": {
+      "input": "default_pipe_input"
+    },
+    "RP_067": {
+      "input": "default_pipe_input"
+    },
+    "RP_068": {
+      "input": "default_pipe_input"
+    },
+    "RP_069": {
+      "input": "default_pipe_input"
+    },
+    "RP_070": {
+      "input": "default_pipe_input"
+    },
+    "RP_071": {
+      "input": "default_pipe_input"
+    },
+    "RP_072": {
+      "input": "default_pipe_input"
+    },
+    "RP_073": {
+      "input": "default_pipe_input"
+    },
+    "RP_074": {
+      "input": "default_pipe_input"
+    },
+    "RP_075": {
+      "input": "default_pipe_input"
+    },
+    "RP_076": {
+      "input": "default_pipe_input"
+    },
+    "RP_077": {
+      "input": "default_pipe_input"
+    },
+    "RP_078": {
+      "input": "default_pipe_input"
+    },
+    "RP_079": {
+      "input": "default_pipe_input"
+    },
+    "RP_080": {
+      "input": "default_pipe_input"
+    },
+    "RP_081": {
+      "input": "default_pipe_input"
+    },
+    "RP_082": {
+      "input": "default_pipe_input"
+    },
+    "RP_083": {
+      "input": "default_pipe_input"
+    },
+    "RP_084": {
+      "input": "default_pipe_input"
+    },
+    "RP_085": {
+      "input": "default_pipe_input"
+    },
+    "RP_086": {
+      "input": "default_pipe_input"
+    },
+    "RP_087": {
+      "input": "default_pipe_input"
+    },
+    "RP_088": {
+      "input": "default_pipe_input"
+    },
+    "RP_089": {
+      "input": "default_pipe_input"
+    },
+    "RP_090": {
+      "input": "default_pipe_input"
+    },
+    "RP_091": {
+      "input": "default_pipe_input"
+    },
+    "RP_092": {
+      "input": "default_pipe_input"
+    },
+    "RP_093": {
+      "input": "default_pipe_input"
+    },
+    "RP_094": {
+      "input": "default_pipe_input"
+    },
+    "RP_095": {
+      "input": "default_pipe_input"
+    },
+    "RP_096": {
+      "input": "default_pipe_input"
+    },
+    "RP_097": {
+      "input": "default_pipe_input"
+    },
+    "RP_098": {
+      "input": "default_pipe_input"
+    },
+    "RP_099": {
+      "input": "default_pipe_input"
+    },
+    "RP_100": {
+      "input": "default_pipe_input"
+    },
+    "RP_101": {
+      "input": "default_pipe_input"
+    },
+    "RP_102": {
+      "input": "default_pipe_input"
+    }
+  },
+  "inputs": {
+    "C01_input": {
+      "signals": [
+        "C01_demand",
+        "one"
+      ]
+    },
+    "C02_input": {
+      "signals": [
+        "C02_demand",
+        "one"
+      ]
+    },
+    "C03_input": {
+      "signals": [
+        "C03_demand",
+        "one"
+      ]
+    },
+    "C04_input": {
+      "signals": [
+        "C04_demand",
+        "one"
+      ]
+    },
+    "C05_input": {
+      "signals": [
+        "C05_demand",
+        "one"
+      ]
+    },
+    "C06_input": {
+      "signals": [
+        "C06_demand",
+        "one"
+      ]
+    },
+    "C07_input": {
+      "signals": [
+        "C07_demand",
+        "one"
+      ]
+    },
+    "C08_input": {
+      "signals": [
+        "C08_demand",
+        "one"
+      ]
+    },
+    "C09_input": {
+      "signals": [
+        "C09_demand",
+        "one"
+      ]
+    },
+    "C10_input": {
+      "signals": [
+        "C10_demand",
+        "one"
+      ]
+    },
+    "C11_input": {
+      "signals": [
+        "C11_demand",
+        "one"
+      ]
+    },
+    "C12_input": {
+      "signals": [
+        "C12_demand",
+        "one"
+      ]
+    },
+    "C13_input": {
+      "signals": [
+        "C13_demand",
+        "one"
+      ]
+    },
+    "C14_input": {
+      "signals": [
+        "C14_demand",
+        "one"
+      ]
+    },
+    "C15_input": {
+      "signals": [
+        "C15_demand",
+        "one"
+      ]
+    },
+    "S0_input": {
+      "signals": [
+        "base_pressure",
+        "pressure_lift",
+        "S0_temperature"
+      ]
+    },
+    "default_pipe_input": {
+      "signals": [
+        "one",
+        "one",
+        "one",
+        "one",
+        "one"
+      ]
+    }
+  },
+  "signals": {
+    "C01_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C02_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C03_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C04_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C05_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C06_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C07_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C08_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C09_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C10_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C11_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C12_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C13_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C14_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "C15_demand": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          0.8749999999999999
+        ],
+        [
+          60.0,
+          0.7834936490538904
+        ],
+        [
+          120.0,
+          0.75
+        ],
+        [
+          180.0,
+          0.7834936490538903
+        ],
+        [
+          240.0,
+          0.875
+        ],
+        [
+          300.0,
+          1.0
+        ],
+        [
+          360.0,
+          1.125
+        ],
+        [
+          420.0,
+          1.2165063509461096
+        ],
+        [
+          480.0,
+          1.25
+        ],
+        [
+          540.0,
+          1.2165063509461096
+        ],
+        [
+          600.0,
+          1.125
+        ],
+        [
+          660.0,
+          1.0
+        ],
+        [
+          720.0,
+          0.875
+        ],
+        [
+          780.0,
+          0.7834936490538903
+        ],
+        [
+          840.0,
+          0.75
+        ],
+        [
+          900.0,
+          0.7834936490538904
+        ],
+        [
+          960.0,
+          0.8749999999999999
+        ],
+        [
+          1020.0,
+          1.0
+        ],
+        [
+          1080.0,
+          1.125
+        ],
+        [
+          1140.0,
+          1.2165063509461096
+        ],
+        [
+          1200.0,
+          1.25
+        ],
+        [
+          1260.0,
+          1.2165063509461098
+        ],
+        [
+          1320.0,
+          1.125
+        ],
+        [
+          1380.0,
+          1.0
+        ],
+        [
+          1440.0,
+          0.8750000000000002
+        ],
+        [
+          1500.0,
+          0.7834936490538903
+        ],
+        [
+          1560.0,
+          0.75
+        ],
+        [
+          1620.0,
+          0.7834936490538904
+        ],
+        [
+          1680.0,
+          0.875
+        ],
+        [
+          1740.0,
+          1.0
+        ]
+      ]
+    },
+    "S0_temperature": {
+      "type": "PIECEWISE_LINEAR",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": [
+        [
+          0.0,
+          82.0
+        ],
+        [
+          60.0,
+          84.0
+        ],
+        [
+          120.0,
+          86.0
+        ],
+        [
+          180.0,
+          88.0
+        ],
+        [
+          240.0,
+          89.0
+        ],
+        [
+          300.0,
+          90.0
+        ],
+        [
+          360.0,
+          89.0
+        ],
+        [
+          420.0,
+          85.0
+        ],
+        [
+          480.0,
+          81.0
+        ],
+        [
+          540.0,
+          80.0
+        ],
+        [
+          600.0,
+          80.0
+        ],
+        [
+          660.0,
+          80.0
+        ],
+        [
+          720.0,
+          81.0
+        ],
+        [
+          780.0,
+          82.0
+        ],
+        [
+          840.0,
+          84.0
+        ],
+        [
+          900.0,
+          86.0
+        ],
+        [
+          960.0,
+          88.0
+        ],
+        [
+          1020.0,
+          89.0
+        ],
+        [
+          1080.0,
+          90.0
+        ],
+        [
+          1140.0,
+          89.0
+        ],
+        [
+          1200.0,
+          85.0
+        ],
+        [
+          1260.0,
+          81.0
+        ],
+        [
+          1320.0,
+          80.0
+        ],
+        [
+          1380.0,
+          81.0
+        ],
+        [
+          1440.0,
+          82.0
+        ],
+        [
+          1500.0,
+          84.0
+        ],
+        [
+          1560.0,
+          86.0
+        ],
+        [
+          1620.0,
+          88.0
+        ],
+        [
+          1680.0,
+          89.0
+        ],
+        [
+          1740.0,
+          90.0
+        ]
+      ]
+    },
+    "base_pressure": {
+      "type": "CONSTANT",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 100000.0,
+      "data": 7.0
+    },
+    "one": {
+      "type": "CONSTANT",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 1.0,
+      "data": 1.0
+    },
+    "pressure_lift": {
+      "type": "CONSTANT",
+      "axes": [
+        [
+          "time",
+          "min"
+        ],
+        [
+          "scale",
+          "1"
+        ]
+      ],
+      "unit_scale": 100000.0,
+      "data": 3.0
+    }
+  }
+}

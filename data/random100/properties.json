@@ -1,0 +1,26 @@
+{
+  "basic_metrics": {
+    "node_count": 100,
+    "edge_count": 103,
+    "cycle_count": 4
+  },
+  "degree_metrics": {
+    "link_density": 0.020808080808080807,
+    "average_degree": 2.06,
+    "average_degree_random_link": 2.2718446601941746
+  },
+  "distance_metrics": {
+    "diameter": 32.0,
+    "average_path_length": 11.88989898989899
+  },
+  "air_distance_metrics": {
+    "diameter": 2094.59784046361,
+    "average_path_length": 856.9006121193443,
+    "total_pipe_length": 7468.139790167732
+  },
+  "spectral_metrics": {
+    "algebraic_connectivity": 0.010291391205986832,
+    "spectral_radius": 2.3848327518630885,
+    "spectral_gap": 0.06076861700069225
+  }
+}

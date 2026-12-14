@@ -40,7 +40,7 @@
   "sources": {
     "S0": {
       "input": "S0_input",
-      "type": "Source2"
+      "type": "bpT"
     }
   },
   "pipes": {
