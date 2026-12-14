@@ -1,4 +1,5 @@
-from mpc.config import CLUSTER_CONFIG, CONSUMER_DATA_DIRECOTRY
+from mpc.config import CONSUMER_DATA_DIRECOTRY
+from mpc.config.aroma import cluster_config
 from mpc.demand import DemandProvider, DemandProviderI
 
 
@@ -9,7 +10,7 @@ def test_prediction_update_hours():
     def get_demand_provider(prediction_update_hours: int) -> DemandProviderI:
         demand_provider: DemandProviderI = DemandProvider(
             CONSUMER_DATA_DIRECOTRY,
-            CLUSTER_CONFIG,
+            cluster_config,
             base_hour,
             num_points,
             prediction_update_hours,

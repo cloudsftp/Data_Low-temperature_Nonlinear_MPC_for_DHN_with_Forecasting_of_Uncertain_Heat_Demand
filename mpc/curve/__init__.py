@@ -9,7 +9,7 @@ DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 
 CONSUMPTION_DATA_FILE = Path(
-    "data/Profiles/consumer_cluster_data/aggregated_SFH_alt_5_1_features+lags.csv",
+    "data/Profiles/consumer_cluster_data/aggregated_SFH_alt_5_01_features+lags.csv",
 )
 
 

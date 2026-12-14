@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 import math
 import json
+from itertools import cycle
 
 from loguru import logger
 
@@ -13,6 +14,7 @@ from matplotlib.ticker import MultipleLocator
 import pandas as pd
 import numpy as np
 
+from mpc.config import get_config
 from mpc.time import HOURS
 from mpc.water import MIN_TEMPERATURE, temperature
 
@@ -49,8 +51,8 @@ def plot_control(
 
     color = "tab:blue"
     ax2.set_ylabel("demand [1]", color=color)
-    for name in demands:
-        ax2.plot(demands[name], color=color)
+    for demand in demands.values():
+        ax2.plot(demand, color=color)
 
     os.makedirs("results", exist_ok=True)
     fig.savefig(output_file)
@@ -74,8 +76,8 @@ def plot_controls(
 
     color = "tab:blue"
     ax2.set_ylabel("demand [1]", color=color)
-    for name in demands:
-        ax2.plot(demands[name], color=color)
+    for demand in demands.values():
+        ax2.plot(demand, color=color)
 
     os.makedirs("results", exist_ok=True)
     fig.savefig(output_file)
@@ -130,8 +132,10 @@ def plot_simulation_result(
     results: pd.DataFrame,
     output_file: Path = Path("results/simulation_temperatures.png"),
     min_temperature: float = MIN_TEMPERATURE,
-    visualization_duration: Optional[float] = None,
+    visualization_duration: float | None = None,
 ):
+    config = get_config().graph_config
+
     fig, ax1 = plt.subplots(figsize=(12, 5))
 
     if visualization_duration is not None:
@@ -140,8 +144,8 @@ def plot_simulation_result(
 
     time_hours = results.index.to_numpy(dtype=float) / HOURS
 
-    start_hour = int(math.floor(time_hours[0]))
-    end_hour = int(math.ceil(time_hours[-1]))
+    start_hour = math.floor(time_hours[0])
+    end_hour = math.ceil(time_hours[-1])
     ticks = range(start_hour, end_hour + 1)
     tick_labels = [str(x) for x in ticks]
     ax1.set_xticks(ticks, tick_labels)
@@ -151,45 +155,30 @@ def plot_simulation_result(
     ax1.xaxis.set_major_locator(MultipleLocator(1))
 
     ax1.set_ylabel("feed temperature [°C]")
-    ax1.set_ylim(69, 79)
+    ax1.set_ylim(config.temperature_range[0], config.temperature_range[1])
     energy_density_columns = [
         "S0.1.e",
-        "C3.0.e",
-        "C4.0.e",
-        "C5.0.e",
-    ]
+    ] + [f"{c}.0.e" for c in config.relevant_consumers]
     feed_temperatures = temperature(results[energy_density_columns])
     for column, color in zip(energy_density_columns, FEED_TEMPERATURE_COLORS):
         label = f"feed temperature {column.split(".")[0]}"
         ax1.plot(time_hours, feed_temperatures[column], color=color, label=label)
+        ax1.fill_between(
+            time_hours,
+            feed_temperatures[column],
+            min_temperature,
+            where=feed_temperatures[column] < min_temperature,  # type: ignore
+            color=ORANGE,
+            alpha=0.5,
+            interpolate=True,
+        )
 
     ax1.axhline(y=min_temperature, color=ORANGE)
-
-    temperature_C5 = feed_temperatures["C5.0.e"]
-    ax1.fill_between(
-        time_hours,
-        temperature_C5,
-        min_temperature,
-        where=temperature_C5 < min_temperature,  # type: ignore
-        color=ORANGE,
-        alpha=0.5,
-        interpolate=True,
-    )
-    # ax1.fill_between(
-    #     time_hours,
-    #     temperature_C5,
-    #     min_temperature,
-    #     where=temperature_C5 > min_temperature,  # type: ignore
-    #     color=FRAUNHOFERGREEN,
-    #     alpha=0.5,
-    #     interpolate=True,
-    # )
 
     ax2 = ax1.twinx()
 
     ax2.set_ylabel("consumer demand [kW]")
-    consumer_names = ["C3", "C4", "C5"]
-    for name, color in zip(consumer_names, CONSUMER_DEMAND_COLORS):
+    for name, color in zip(config.relevant_consumers, CONSUMER_DEMAND_COLORS):
         power = (results[f"{name}.0.Q"] + results[f"{name}.1.Q"]) / 1000
         ax2.plot(
             time_hours,
@@ -278,12 +267,6 @@ def plot_evaluation_distributions(
             "temperature [K]",
             0,
         ),
-        # (
-        #    "Violation area",
-        #    "area",
-        #    "temperature with time [Kh]",
-        #    0,
-        # ),
     ]
 
     fig, axes = plt.subplots(1, len(metrics), figsize=(12, 5), constrained_layout=True)
@@ -344,9 +327,9 @@ def plot_demands(
 
     logger.debug(f"demands: {demands}")
 
-    for con in demands:
-        ax1.plot(demands[con])
-        ax1.plot(predicted_demands[con])
+    for name, demand in demands.items():
+        ax1.plot(demand)
+        ax1.plot(predicted_demands[name])
 
     fig.savefig(filename)
     plt.close(fig)
@@ -387,4 +370,65 @@ def plot_simulation_result_not(
     os.makedirs("results", exist_ok=True)
     fig.tight_layout()
     fig.savefig(filename)
+    plt.close(fig)
+
+
+def plot_all_temperatures(
+    results: pd.DataFrame,
+    output_file: Path = Path("/tmp/temperatures.png"),
+) -> None:
+    fig, ax1 = plt.subplots(figsize=(12, 5))
+
+    time_hours = results.index.to_numpy(dtype=float) / HOURS
+
+    start_hour = math.floor(time_hours[0])
+    end_hour = math.ceil(time_hours[-1])
+    ticks = range(start_hour, end_hour + 1)
+    tick_labels = [str(x) for x in ticks]
+    ax1.set_xticks(ticks, tick_labels)
+    ax1.set_xlim((start_hour - 0.5, end_hour + 0.5))
+
+    ax1.set_xlabel("time [h]")
+    ax1.xaxis.set_major_locator(MultipleLocator(1))
+
+    ax1.set_ylabel("feed temperature [°C]")
+    consumers = list(
+        {c.split(".")[0] for c in results.columns if ".0.e" in c and "C" in c}
+    )
+    consumers.sort()
+    logger.info(f"consumers: {consumers}")
+    energy_density_columns = [f"{c}.0.e" for c in consumers]
+    feed_temperatures = temperature(results[energy_density_columns])
+    for consumer_name, color in zip(consumers, cycle(FEED_TEMPERATURE_COLORS)):
+        label = consumer_name
+        ax1.plot(
+            time_hours,
+            feed_temperatures[f"{consumer_name}.0.e"],
+            color=color,
+            label=label,
+        )
+        # ax1.plot(
+        #    time_hours,
+        #    results[f"{consumer_name}.1.Q"] + results[f"{consumer_name}.0.Q"],
+        #    color=color,
+        #    label=label,
+        # )
+    sources = list(
+        {c.split(".")[0] for c in results.columns if ".1.e" in c and "S" in c}
+    )
+    energy_density_columns = [f"{s}.1.e" for s in sources]
+    feed_temperatures = temperature(results[energy_density_columns])
+    for source_name in sources:
+        label = source_name
+        ax1.plot(
+            time_hours,
+            feed_temperatures[f"{source_name}.1.e"],
+            color=RED,
+            label=label,
+        )
+
+    ax1.axhline(y=70.0, color=ORANGE)
+
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_file)
     plt.close(fig)

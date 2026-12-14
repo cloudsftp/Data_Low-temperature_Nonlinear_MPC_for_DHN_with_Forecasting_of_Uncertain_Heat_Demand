@@ -1,86 +1,48 @@
 from pathlib import Path
 import json
-from typing import Optional
 
 import typer
 from loguru import logger
 
 from mpc import multi_day, visualize
+from mpc import time_delay
 from mpc.config import (
-    DEFAULT_NETWORK_DIRECTORY,
-    CONSUMER_DATA_DIRECOTRY,
-    CLUSTER_CONFIG,
     FutureDataMode,
+    get_config,
     get_demand_provider,
+    set_config,
 )
 from mpc.curve import Curve
-from mpc.demand import DemandProvider, DemandProviderI, HistoricalDemandProvider
+from mpc.demand import DemandProviderI
 from mpc.mpc import MPC
 from mpc.optimizer.objective import J1
 from mpc.optimizer import Optimizer, OptimizerUpdate
 from mpc.simulator import Simulator
 from mpc.simulator.parsing import _read_output_csv
 from mpc.time import HOURS
-from mpc.water import MIN_TEMPERATURE, MIN_TEMPERATURE_W_BUFFER
+from mpc.water import MIN_TEMPERATURE
 from mpc.results import load_mpc_results
 
 app = typer.Typer()
 
+BASE_HOUR = 15740
 
-PREVIOUS_CONTROL = [77.0] * 13 + [
-    75.59329574862358,
-    75.84187185772657,
-    74.12224012882426,
-    75.20254432571609,
-    75.06736570878685,
-    74.27539467307442,
-    73.95366143653631,
-    74.15502131486286,
-    74.3408332309498,
-    73.94896429432866,
-    73.96577962623587,
-    74.32453886521752,
-]
-
-PREVIOUS_CONTROL_W_BUFFER = [77.0] * 13 + [
-    76.20420763830052,
-    76.04943203751387,
-    74.58571867848505,
-    75.65025538033258,
-    75.45782688941122,
-    74.65111623991564,
-    74.28307747292547,
-    74.62719035972779,
-    74.64364498912842,
-    74.31609197671906,
-    74.33966846785417,
-    74.7672363791095,
-]
-
-PREVIOUS_CONTROL_CURVE = [88.875] * 3 + [92.0] * 21
+set_config("random100")
 
 
-@app.command()
-def run_open_loop(
-    horizon_hours: int = 24,
-    mode: FutureDataMode = FutureDataMode.Forecasted,
+def open_loop(
+    horizon_hours: int,
+    previous_control: list[float],
+    demand_provider: DemandProviderI,
+    buffer_temp: float,
 ):
     num_controls = horizon_hours
-
-    # previous_control = [77.0] * (horizon_hours + 1)
-    previous_control = PREVIOUS_CONTROL
-    # previous_control = PREVIOUS_CONTROL_W_BUFFER
-    base_hour = (
-        15740  # 14273 # starting index in test data # 14762, 15251, 15740, 16229, 16718
-        # - 12
-    )
-    demand_provider = get_demand_provider(mode, base_hour, horizon_hours)
 
     demand_provider.assert_enough_data_available(horizon_hours)
     previous_demands = demand_provider.get_previous_demands()
     demands = demand_provider.get_predicted_future_demands()
 
-    initial_control = [77.0] * num_controls
+    initial_control = [get_config().network_config.initial_temperature] * num_controls
 
     objective_values = []
 
@@ -90,22 +52,20 @@ def run_open_loop(
         objective_values.append(update.current_objective_value)
         visualize.plot_objective_values(objective_values)
 
-        # logger.debug(f"initial energy density: {update.simulation_result["S0.1.e"][0]}")
         visualize.plot_simulation_result(
             update.simulation_result,
         )
 
     opt = Optimizer(
-        DEFAULT_NETWORK_DIRECTORY,
+        get_config().network_config.directory,
         J1(),
         previous_control,
         previous_demands,
         initial_control,
         demands,
         horizon_hours,
-        MIN_TEMPERATURE,
+        MIN_TEMPERATURE + buffer_temp,
         report_intermediate_result=visualize_progress,
-        hours_ensure_constraints=4,
     )
 
     optimization_result = opt.optimize()
@@ -116,12 +76,54 @@ def run_open_loop(
 
 
 @app.command()
+def compute_previous_control(
+    buffer_temp: float = 0,
+):
+    horizon_hours = 24
+
+    previous_control = [get_config().network_config.initial_temperature] * (
+        horizon_hours + 1
+    )
+    base_hour = BASE_HOUR - 12
+    demand_provider = get_demand_provider(
+        FutureDataMode.Actual,
+        base_hour,
+        horizon_hours,
+    )
+
+    open_loop(
+        horizon_hours,
+        previous_control,
+        demand_provider,
+        buffer_temp,
+    )
+
+
+@app.command()
+def run_open_loop(
+    horizon_hours: int = 24,
+    mode: FutureDataMode = FutureDataMode.Forecasted,
+    buffer_temp: float = 0,
+):
+    previous_control = get_config().get_previous_control(buffer_temp)
+    demand_provider = get_demand_provider(mode, BASE_HOUR, horizon_hours)
+
+    open_loop(
+        horizon_hours,
+        previous_control,
+        demand_provider,
+        buffer_temp,
+    )
+
+
+@app.command()
 def run_mpc(
     horizon_hours: int = 8,
     num_steps: int = 24,
     mode: FutureDataMode = FutureDataMode.Forecasted,
     state_update_hours: int = 1,
     prediction_update_hours: int = 1,
+    buffer_temp: float = 0,
 ):
     if state_update_hours > prediction_update_hours:
         raise RuntimeError(
@@ -130,9 +132,7 @@ def run_mpc(
 
     num_controls = horizon_hours
 
-    base_hour = (
-        15740  # 14273 # starting index in test data # 14762, 15251, 15740, 16229, 16718
-    )
+    base_hour = BASE_HOUR
 
     demand_provider = get_demand_provider(
         mode,
@@ -140,17 +140,18 @@ def run_mpc(
         horizon_hours,
         prediction_update_hours,
     )
+    previous_control = get_config().get_previous_control(buffer_temp)
 
     mpc = MPC(
-        DEFAULT_NETWORK_DIRECTORY,
+        get_config().network_config.directory,
         J1(),
         demand_provider,
-        PREVIOUS_CONTROL,
-        initial_control_temperature=77.0,
+        previous_control,
+        initial_control_temperature=80.0,
         num_controls=num_controls,
         horizon_hours=horizon_hours,
         num_steps=num_steps,
-        min_temperature=MIN_TEMPERATURE,
+        min_temperature=MIN_TEMPERATURE + buffer_temp,
         state_update_hours=state_update_hours,
     )
     mpc_results = mpc.run()
@@ -162,13 +163,11 @@ def run_mpc(
 
 @app.command()
 def run_curve():
-    base_hour = 15740  # - 24
-
     curve = Curve(
-        base_hour,
+        BASE_HOUR,
     )
 
-    logger.info(f"control for hour {base_hour}: {curve.control()}")
+    logger.info(f"control for hour {BASE_HOUR}: {curve.control()}")
 
 
 multi_day_data_directory = Path("data/results/multi-day")
@@ -184,7 +183,7 @@ def run_multiple_day_experiment(
         logger.warning("Skipping optimizations")
 
     multi_day.run_experiments(
-        15740,
+        BASE_HOUR,
         start_day_offset,
         num_days,
         multi_day_data_directory,
@@ -193,7 +192,7 @@ def run_multiple_day_experiment(
 
 
 @app.command()
-def evaluate_multiple_day_experiment(num_days: Optional[int] = None):
+def evaluate_multiple_day_experiment(num_days: int | None = None):
     multi_day.evaluate_optimization_results(
         multi_day_data_directory,
         num_days,
@@ -202,7 +201,7 @@ def evaluate_multiple_day_experiment(num_days: Optional[int] = None):
 
 @app.command()
 def plot_multiple_day_experiment_evaluation_distributions(
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ):
     multi_day.plot_evaluation_distributions(
         multi_day_data_directory,
@@ -215,13 +214,13 @@ def plot_multiple_day_experiment_evaluation_distributions(
 
 @app.command()
 def compute_multiple_day_experiment_overall_energy(
-    num_days: Optional[int] = None,
+    num_days: int | None = None,
 ):
     multi_day.compute_overall_energy(multi_day_data_directory, num_days)
 
 
 @app.command()
-def plot_multiple_day_experiment_simulations(num_days: Optional[int] = None):
+def plot_multiple_day_experiment_simulations(num_days: int | None = None):
     multi_day.simulate_and_plot_results(
         multi_day_data_directory,
         Path("results/multi-day"),
@@ -230,7 +229,7 @@ def plot_multiple_day_experiment_simulations(num_days: Optional[int] = None):
 
 
 @app.command()
-def compute_mpc_compute_time_statistics(num_days: Optional[int] = None) -> None:
+def compute_mpc_compute_time_statistics(num_days: int | None = None) -> None:
     multi_day.compute_mpc_compute_time_statistics(
         multi_day_data_directory,
         num_days,
@@ -241,9 +240,7 @@ def compute_mpc_compute_time_statistics(num_days: Optional[int] = None) -> None:
 def generate_horizon_comparison_images():
     horizon_hours = 8
 
-    base_hour = (
-        15740  # 14273 # starting index in test data # 14762, 15251, 15740, 16229, 16718
-    )
+    base_hour = BASE_HOUR
 
     demand_provider = get_demand_provider(
         FutureDataMode.Actual, base_hour, horizon_hours
@@ -347,30 +344,18 @@ def debug_mpc_step(
         mpc_results = json.load(f)
         fixed_control = [mpc_results["optimal_control"][step]]
 
-    previous_control = [74.0] * (num_controls - len(fixed_control)) + fixed_control
+    previous_control = [105.0] * (num_controls - len(fixed_control)) + fixed_control
 
-    base_hour = (
-        15740  # 14273 # starting index in test data # 14762, 15251, 15740, 16229, 16718
-    ) + step
+    base_hour = BASE_HOUR + step
 
-    match mode:
-        case FutureDataMode.Forecasted:
-            demand_provider: DemandProviderI = DemandProvider(
-                CONSUMER_DATA_DIRECOTRY,
-                CLUSTER_CONFIG,
-                base_hour,
-                horizon_hours,
-                prediction_update_hours,
-            )
-        case FutureDataMode.Actual:
-            demand_provider = HistoricalDemandProvider(
-                CONSUMER_DATA_DIRECOTRY,
-                CLUSTER_CONFIG,
-                base_hour,
-                horizon_hours,
-            )
+    demand_provider = get_demand_provider(
+        mode,
+        base_hour,
+        horizon_hours,
+        prediction_update_hours,
+    )
 
-    initial_control = [75.0] * num_controls
+    initial_control = [105.0] * num_controls
 
     previous_demands = demand_provider.get_previous_demands()
     demands = demand_provider.get_predicted_future_demands()
@@ -387,7 +372,7 @@ def debug_mpc_step(
         visualize.plot_simulation_result(update.simulation_result)
 
     opt = Optimizer(
-        DEFAULT_NETWORK_DIRECTORY,
+        get_config().network_config.directory,
         J1(),
         previous_control,
         previous_demands,
@@ -396,7 +381,6 @@ def debug_mpc_step(
         horizon_hours,
         MIN_TEMPERATURE,
         report_intermediate_result=visualize_progress,
-        hours_ignore_temp_constraints=4,
     )
 
     opt._simulator._iteration = step
@@ -408,6 +392,27 @@ def debug_mpc_step(
     logger.info(
         f"success: {optimization_result.optimized}, optimal control: {optimization_result.control}"
     )
+
+
+@app.command()
+def plot_all_temperatures(result_file_path: Path) -> None:
+    results = _read_output_csv(result_file_path)
+    visualize.plot_all_temperatures(results)
+
+
+@app.command()
+def compute_time_delay(
+    network_config: Path,
+    simulation_results: Path,
+):
+    time_delay.compute_time_delay(network_config, simulation_results)
+
+
+@app.command()
+def average_velocity_in_pipes(
+    simulation_results: Path,
+):
+    time_delay.average_velocity(simulation_results)
 
 
 if __name__ == "__main__":

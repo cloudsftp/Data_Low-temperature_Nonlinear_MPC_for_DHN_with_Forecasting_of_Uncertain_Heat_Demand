@@ -22,7 +22,3 @@ def energy_density(temperature: float) -> float:
 
 
 MIN_TEMPERATURE = 70.0
-MIN_TEMPERATURE_W_BUFFER = 70.25
-
-MIN_ENERGY_DENSITY = energy_density(MIN_TEMPERATURE)
-MIN_ENERGY_DENSITY_W_BUFFER = energy_density(MIN_TEMPERATURE_W_BUFFER)

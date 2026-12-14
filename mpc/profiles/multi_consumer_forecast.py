@@ -15,7 +15,56 @@ class ClusterConfig:
     models_file_name: str
 
 
-class MultiDemandForecaster:
+class HistoricalDemandData:
+    """Load cluster CSVs and provide aligned historical demand windows."""
+
+    def __init__(self, base_dir: Path, cluster_config: dict[str, ClusterConfig]):
+        self.base_dir = base_dir
+        self.cluster_config = cluster_config
+        self.features: dict[str, pd.DataFrame] = {}
+        self.consumptions: dict[str, pd.DataFrame] = {}
+
+        for consumer, cfg in cluster_config.items():
+            feat_path = base_dir / "consumer_cluster_data" / cfg.data_file_name
+            df_feat = pd.read_csv(feat_path)
+            if "date" not in df_feat.columns:
+                raise KeyError(f"'date' fehlt in Feature-Datei für {consumer}.")
+            df_feat["date"] = pd.to_datetime(df_feat["date"], utc=False, format="mixed")
+            df_feat = df_feat.apply(pd.to_numeric, errors="coerce")
+            df_feat = df_feat.dropna().reset_index(drop=True)
+            if "consumption_kWh" not in df_feat.columns:
+                raise KeyError(
+                    f"'consumption_kWh' fehlt in Feature-Datei für {consumer}."
+                )
+            self.features[consumer] = df_feat
+            self.consumptions[consumer] = df_feat[["date", "consumption_kWh"]].copy()
+
+    def _get_real_data(self, start: int, end: int) -> dict[str, list[float]]:
+        window = end - start
+        demands = {}
+        for consumer, df_cons in self.consumptions.items():
+            values = df_cons.iloc[start:end]["consumption_kWh"].to_numpy().tolist()
+            if len(values) != window:
+                raise ValueError(
+                    f"Not enough data for {consumer}: expected {window}, have {len(values)}"
+                )
+            demands[consumer] = values
+        return demands
+
+    def get_previous_real_data(
+        self, hour: int, window: int = 25
+    ) -> dict[str, list[float]]:
+        """Return the last `window` values up to and including hour."""
+        return self._get_real_data(hour + 1 - window, hour + 1)
+
+    def get_future_real_data(
+        self, hour: int, window: int = 25
+    ) -> dict[str, list[float]]:
+        """Return the next `window` values starting at hour."""
+        return self._get_real_data(hour, hour + window)
+
+
+class MultiDemandForecaster(HistoricalDemandData):
     """
     Verwaltet mehrere DemandForecaster (für C1..C5).
     Lädt:
@@ -23,20 +72,13 @@ class MultiDemandForecaster:
       - Feature-Tabellen mit Lags (Input für das Modell)
     """
 
-    base_dir: Path
-    cluster_config: dict[str, ClusterConfig]
-
-    forecasters: dict[str, DemandForecaster] = {}
-    features: dict[str, pd.DataFrame] = {}
-    consumptions: dict[str, pd.DataFrame] = {}
-
     def __init__(
         self,
         base_dir: Path,
         cluster_config: dict[str, ClusterConfig],
     ):
-        self.base_dir = base_dir
-        self.cluster_config = cluster_config
+        super().__init__(base_dir, cluster_config)
+        self.forecasters: dict[str, DemandForecaster] = {}
 
         for consumer, cfg in self.cluster_config.items():
             models_path = self.base_dir / "models" / cfg.models_file_name
@@ -50,27 +92,7 @@ class MultiDemandForecaster:
             forecaster = DemandForecaster(models_path)
             self.forecasters[consumer] = forecaster
 
-            # 2) Features+Consumption gemeinsam laden
-            df_feat = pd.read_csv(feat_path)
-
-            # Datumsfeld konvertieren
-            if "date" not in df_feat.columns:
-                raise KeyError(f"'date' fehlt in Feature-Datei für {consumer}.")
-            df_feat["date"] = pd.to_datetime(df_feat["date"], utc=False, format="mixed")
-
-            # Robuste numerische Konvertierung
-            df_feat = df_feat.apply(pd.to_numeric, errors="coerce")
-
-            # Zeilen mit NA entfernen
-            df_feat = df_feat.dropna().reset_index(drop=True)
-
-            # 3) Consumption separat speichern
-            if "consumption_kWh" not in df_feat.columns:
-                raise KeyError(
-                    f"'consumption_kWh' fehlt in Feature-Datei für {consumer}."
-                )
-
-            self.consumptions[consumer] = df_feat[["date", "consumption_kWh"]].copy()
+            df_feat = self.features[consumer]
 
             # 4) Feature-DF: exakt die Spalten, die das Modell erwartet
             if forecaster.feature_names is None:
@@ -112,52 +134,6 @@ class MultiDemandForecaster:
             demands[consumer] = profile.tolist()
 
         return demands
-
-    def _get_real_data(
-        self,
-        start: int,
-        end: int,
-    ):
-        window = end - start
-
-        # --- extract real data ---
-        demands = {}
-        for consumer, df_cons in self.consumptions.items():
-            hist_slice = df_cons.iloc[start:end]
-
-            values = hist_slice["consumption_kWh"].to_numpy().tolist()
-
-            if len(values) != window:
-                raise ValueError(
-                    f"Not enough data for {consumer}: expected {window}, have {len(values)}"
-                )
-
-            demands[consumer] = values
-
-        return demands
-
-    def get_previous_real_data(
-        self,
-        hour: int,
-        window: int = 25,
-    ):
-        """
-        Returns the last `window` real consumption values (consumption_kWh)
-        for each consumer prior to hour.
-        """
-        hour = hour + 1
-        return self._get_real_data(hour - window, hour)
-
-    def get_future_real_data(
-        self,
-        hour: int,
-        window: int = 25,
-    ) -> dict[str, list[float]]:
-        """
-        Returns the next `window` real consumption values (consumption_kWh)
-        for each consumer after hour.
-        """
-        return self._get_real_data(hour, hour + window)
 
 
 def mape(y_true, y_pred) -> float:
